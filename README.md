@@ -35,45 +35,39 @@ Python is used for local serving because it is already familiar to you. The publ
 
 Keep metrics and publication status current. Update both the résumé PDF and the corresponding website text when your work changes.
 
-## Publish free on GitHub Pages
+## Publish your changes
 
-1. Sign in to **takitamim** on GitHub.
-2. Create a new **public** repository named **`takitamim.github.io`**. Leave it empty: do not initialize a README, license or `.gitignore` on GitHub.
-3. In PowerShell, run the following **from this portfolio folder**, not `F:\Portfolio`:
+Your site is already hosted free at **https://takitamim.github.io/** from the `main` branch of [takitamim/takitamim.github.io](https://github.com/takitamim/takitamim.github.io). You do not need to create another repository or repeat the hosting setup.
+
+### Edit on your computer
+
+1. Open `F:\Portfolio\portfolio` in your editor (for example, VS Code).
+2. Edit the appropriate file from the list above and save it. For example, search for your introduction in `index.html` and replace only its text, keeping the surrounding HTML tags.
+3. Preview with the Python command above and refresh your browser. Run `python check_site.py` to catch missing local files and broken internal links.
+4. In PowerShell, publish your saved edits:
 
 ```powershell
 cd F:\Portfolio\portfolio
-git init -b main
-git add .
-git commit -m "Build personal portfolio"
-git remote add origin https://github.com/takitamim/takitamim.github.io.git
-git push -u origin main
-```
-
-4. Open that repository → **Settings → Pages**.
-5. Under **Build and deployment**, choose **Deploy from a branch**.
-6. Select **main**, folder **/(root)**, then **Save**.
-7. After the Pages deployment finishes, visit **https://takitamim.github.io/**. The first deployment can take several minutes.
-
-The `.nojekyll` file allows the static files to be served directly. GitHub Pages is available free for public repositories. A custom domain is optional and not required.
-
-Alternative without Git commands: upload the contents of this folder through GitHub's **Add file → Upload files**, preserving `assets/` and putting `index.html` at the repository root. Then follow steps 4–7.
-
-### If the repository already exists
-
-Do not force-push over existing work. Clone it into a separate folder, copy the portfolio files into that checkout, review the changes, commit, then push normally.
-
-### Updates after publication
-
-```powershell
+git status
+git diff
 git add .
 git commit -m "Update portfolio content"
-git push
+git push origin main
 ```
 
-GitHub Pages will publish the new commit. Relative asset paths also allow the site to work under a project URL such as `https://takitamim.github.io/portfolio/` if you choose a different repository name.
+Review `git status` and `git diff` before committing; only add files intended for the public website. GitHub Pages automatically publishes the commit. Follow the deployment in the repository's **Actions** tab, then refresh https://takitamim.github.io/ with `Ctrl+F5` once it succeeds.
 
-Official instructions: [GitHub Pages quickstart](https://docs.github.com/en/pages/quickstart).
+If you also edit files on GitHub, run `git pull --ff-only origin main` before starting your next local edits. If Git reports a conflict or rejects a push, resolve it without force-pushing.
+
+### Edit directly on GitHub
+
+Open the [source repository](https://github.com/takitamim/takitamim.github.io), select a file such as `index.html`, click the pencil (**Edit this file**), make your edit, and choose **Commit changes** to `main`. Use **Add file → Upload files** for new assets, inside the appropriate folder. The same automatic Pages deployment follows each commit.
+
+### Change your photo again
+
+The current portrait is `assets/taki-tamim-ruet.jpg`, copied unchanged from your supplied `My_Photo - Cropped_more.jpg`. You can replace that asset, or add an image with a new filename and update its three references in `index.html` (the portrait, social preview, and structured profile data). A new filename avoids stale image caches. Update the portrait's `width` and `height` attributes to the new image's pixel dimensions. Preview the framing on desktop and mobile before publishing.
+
+The `.nojekyll` file lets GitHub Pages serve the static website directly. Official instructions: [GitHub Pages quickstart](https://docs.github.com/en/pages/quickstart).
 
 ## Verify before publishing
 
@@ -89,7 +83,7 @@ Automated Edge browser checks were run during development at 1440px, 390px and 3
 
 The supplied résumé is the source of professional experience, education, certifications, research metrics and publication status. Public repository code was reviewed for project descriptions. Aero-Venom's [website](https://aero-venom.vercel.app/), [team page](https://aero-venom.vercel.app/team) and [project page](https://aero-venom.vercel.app/projects) supplied team context and photographs.
 
-Portrait: the supplied `Taki_Tamim_Passport_Size_300_300.jpg`. Aircraft photographs: team project images labeled “Fixed Wing” and “Quadcopter”. The geometric project artwork is conceptual, labeled accordingly, and does not depict measured results or live product interfaces.
+Portrait: the supplied `My_Photo - Cropped_more.jpg`, updated on 29 November 2026. Aircraft photographs: team project images labeled “Fixed Wing” and “Quadcopter”. The geometric project artwork is conceptual, labeled accordingly, and does not depict measured results or live product interfaces.
 
 `av-zoom` is credited as a collaborative fork. Blood Point retains original project attribution. No Orbeetal repository content is included; the employment description comes only from the résumé. LinkedIn restricted automated access, and Facebook exposed only a limited page shell, so no additional claims were inferred from them.
 
@@ -113,4 +107,4 @@ The portfolio uses the supplied personal LinkedIn profile (`taki-tamim-5193a72a8
 
 The supplied `NAGC_26.jpeg` is included unchanged as `assets/nagc-2026-runner-up.jpeg`, with a full-size view and direct links to the Facebook and LinkedIn team announcements. The photo shows the runner-up fixed-wing award presentation dated 20 November 2026. Social platforms and scholarly profile pages may require their own sign-in or browser checks; their links do not imply additional scraped publication metrics.
 
-The public portfolio address is https://takitamim.github.io/. Source: https://github.com/takitamim/takitamim.github.io. After initial publication, make changes in this folder, commit, and push to `main`; GitHub Pages republishes that branch automatically. The earlier creation instructions above are retained for rebuilding on a new account, not for reinitializing an existing checkout.
+The public portfolio address is https://takitamim.github.io/. Source: https://github.com/takitamim/takitamim.github.io. After initial publication, make changes in this folder, commit, and push to `main`; GitHub Pages republishes that branch automatically.
