@@ -417,15 +417,6 @@ window.PORTFOLIO_JOURNEY = {
   ],
   "education": [
     {
-      "date": "OCT 2026 — PRESENT",
-      "title": "M.Sc. in Computer Science & Engineering",
-      "org": "Rajshahi University of Engineering & Technology",
-      "badge": "ONGOING",
-      "items": [
-        "Graduate study in Computer Science & Engineering at RUET."
-      ]
-    },
-    {
       "date": "MAR 2022 — AUG 2026",
       "title": "B.Sc. in Computer Science & Engineering",
       "org": "Rajshahi University of Engineering & Technology",
