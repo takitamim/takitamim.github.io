@@ -26,7 +26,7 @@
   function renderProjects() {
     const query = $('#project-search').value.trim().toLowerCase();
     const shown = projects.filter(p => (filter==='all'||p.category===filter) && [p.title,p.name,p.summary,...p.stack].join(' ').toLowerCase().includes(query));
-    $('#project-grid').innerHTML=shown.map(p=>`<article class="project-card"><button data-project="${p.id}" aria-label="Explore ${escape(p.name)}">${visual(p)}<div class="project-meta">${escape(p.label)}<span>·</span>${escape(p.year)}</div><h3 class="project-title">${escape(p.title)}<span class="arrow" aria-hidden="true">+</span></h3><p>${escape(p.summary)}</p><div class="project-stack">${p.stack.map(s=>`<span>${escape(s)}</span>`).join('')}</div></button></article>`).join('');
+    $('#project-grid').innerHTML=shown.map(p=>`<article class="project-card"><button data-project="${p.id}" aria-label="Explore ${escape(p.name)}">${visual(p)}<div class="project-meta">${escape(p.label)}<span>·</span>${escape(p.year)}</div><h3 class="project-title">${escape(p.name)}<span class="arrow" aria-hidden="true">+</span></h3><p>${escape(p.summary)}</p><div class="project-stack">${p.stack.map(s=>`<span>${escape(s)}</span>`).join('')}</div></button></article>`).join('');
     $('#empty-state').hidden=shown.length>0;
     $('#project-status').textContent=`${shown.length} project${shown.length===1?'':'s'} shown.`;
   }
@@ -37,6 +37,7 @@
   }));
   $('#project-search').addEventListener('input',renderProjects);
   renderProjects();
+  $('.work-toolbar').hidden=false;
   $('#archive-list').innerHTML=window.PORTFOLIO_ARCHIVE.map(p=>`<article class="archive-row"><div><h3>${escape(p.name)}</h3><p>${escape(p.description)}</p></div><a href="${repoUrl(p)}" target="_blank" rel="noopener noreferrer">View code </a></article>`).join('');
 
   function renderCertificates(filter='all') {
@@ -57,7 +58,7 @@
     returnFocus=trigger;
     const metrics=p.metrics?`<div class="case-metrics">${p.metrics.map(([v,l])=>`<div><strong>${escape(v)}</strong><span>${escape(l)}</span></div>`).join('')}</div>`:'';
     const link=p.repo?`<a class="button button-primary" href="${repoUrl(p)}" target="_blank" rel="noopener noreferrer">Explore repository </a>`:p.url?`<a class="button button-primary" href="${p.url}" target="_blank" rel="noopener noreferrer">${escape(p.linkLabel)} </a>`:`<a class="button button-primary" href="mailto:takitamim.12@gmail.com?subject=${encodeURIComponent(p.emailSubject)}">Discuss this project </a>`;
-    $('#dialog-content').innerHTML=`<span class="eyebrow section-number">${escape(p.label)}</span><h2 id="dialog-title">${escape(p.name)}</h2><p>${escape(p.problem)}</p>${metrics}<h3>The work</h3><ul>${p.approach.map(s=>`<li>${escape(s)}</li>`).join('')}</ul><div class="project-stack">${p.stack.map(s=>`<span>${escape(s)}</span>`).join('')}</div><div class="case-evidence"><p>${escape(p.evidence)}</p></div>${p.sources?`<div class="proof-links">${p.sources.map(s=>`<a href="${escape(s.url)}" target="_blank" rel="noopener noreferrer">${escape(s.label)}</a>`).join('')}</div>`:''}<div class="dialog-links">${link}<a class="text-link" href="assets/Taki_Tamim_Resume.pdf" target="_blank" rel="noopener noreferrer">View résumé</a></div>`;
+    $('#dialog-content').innerHTML=`<span class="eyebrow section-number">${escape(p.label)}</span><h2 id="dialog-title">${escape(p.name)}</h2><p>${escape(p.problem)}</p>${metrics}${p.contribution?`<h3>My contribution</h3><p>${escape(p.contribution)}</p>`:''}<h3>Method &amp; implementation</h3><ul>${p.approach.map(s=>`<li>${escape(s)}</li>`).join('')}</ul><div class="project-stack">${p.stack.map(s=>`<span>${escape(s)}</span>`).join('')}</div><div class="case-evidence"><p>${escape(p.evidence)}</p></div>${p.sources?`<div class="proof-links">${p.sources.map(s=>`<a href="${escape(s.url)}" target="_blank" rel="noopener noreferrer">${escape(s.label)}</a>`).join('')}</div>`:''}<div class="dialog-links">${link}<a class="text-link" href="assets/Taki_Tamim_Resume.pdf" target="_blank" rel="noopener noreferrer">View résumé</a></div>`;
     dialog.showModal();dialog.scrollTop=0;document.body.classList.add('modal-open');$('#close-dialog').focus();
   }
   document.addEventListener('click',event=>{const trigger=event.target.closest('[data-project]');if(trigger)openProject(trigger.dataset.project,trigger);});

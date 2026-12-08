@@ -2,7 +2,8 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import unquote,urlsplit
-import re,json
+import re,json,struct
+from xml.etree import ElementTree
 
 root=Path(__file__).resolve().parent
 class Check(HTMLParser):
@@ -28,10 +29,16 @@ for name in ['index.html','styles.css','refinements.css','app.js','projects.js',
 for filename in re.findall(r'assets/[\w.\-]+',(root/'app.js').read_text(encoding='utf8')):
     if not (root/filename).is_file():errors.append('Missing dynamic asset: '+filename)
 assert (root/'assets/Taki_Tamim_Resume.pdf').read_bytes().startswith(b'%PDF-'),'Invalid resume PDF'
+banner=(root/'assets/social-preview.png').read_bytes()
+assert banner[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',banner[16:24])==(1200,630),'Invalid social preview dimensions'
+sitemap=ElementTree.parse(root/'sitemap.xml')
+assert [e.text for e in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]==['https://takitamim.github.io/'],'Invalid sitemap canonical URL'
+assert 'Sitemap: https://takitamim.github.io/sitemap.xml' in (root/'robots.txt').read_text(),'Missing sitemap discovery'
+assert (root/'googlea0dad0ba2ca1fd4a.html').read_text().strip()=='google-site-verification: googlea0dad0ba2ca1fd4a.html','Missing Google verification file'
 credentials=json.loads((root/'certificates.js').read_text(encoding='utf8').split('=',1)[1].strip().removesuffix(';'))
 for credential in credentials:
     for key in ['pdf','image']:
         if not (root/credential[key]).is_file():errors.append('Missing credential asset: '+credential[key])
     if not (root/credential['pdf']).read_bytes().startswith(b'%PDF-'):errors.append('Invalid certificate PDF: '+credential['id'])
 if errors:raise SystemExit('\n'.join(errors))
-print('PASS: static assets, internal anchors, source encoding and resume PDF.')
+print('PASS: static assets, anchors, encoding, resume PDF, social preview, sitemap and Google verification file.')

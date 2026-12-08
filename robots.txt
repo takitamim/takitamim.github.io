@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://takitamim.github.io/sitemap.xml

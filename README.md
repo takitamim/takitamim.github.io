@@ -27,7 +27,7 @@ Python is used for local serving because it is already familiar to you. The publ
 ## Edit the content
 
 - `index.html`: main text, sections, links and metadata.
-- `projects.js`: project descriptions, stacks, evidence notes, coursework and journey entries.
+- `projects.js`: project descriptions, stacks, evidence notes, coursework and journey entries. After changing projects, run `node build-projects.cjs` to refresh the crawlable summaries in `index.html`.
 - `styles.css` and `refinements.css`: colors, typography, layout and responsive rules.
 - `certificates.js`: titles, issuers, dates and verification links for 11 certificates.
 - `app.js`: filters, dialogs, navigation, copy action and decorative animation.
@@ -65,7 +65,7 @@ Open the [source repository](https://github.com/takitamim/takitamim.github.io), 
 
 ### Change your photo again
 
-The current portrait is `assets/taki-tamim-ruet.jpg`, copied unchanged from your supplied `My_Photo - Cropped_more.jpg`. You can replace that asset, or add an image with a new filename and update its three references in `index.html` (the portrait, social preview, and structured profile data). A new filename avoids stale image caches. Update the portrait's `width` and `height` attributes to the new image's pixel dimensions. Preview the framing on desktop and mobile before publishing.
+The current portrait is `assets/taki-tamim-ruet.jpg`, copied unchanged from your supplied `My_Photo - Cropped_more.jpg`. Update the portrait and structured profile references in `index.html` when replacing it. The social preview is a separate 1200 × 630 PNG at `assets/social-preview.png`, designed in `scripts/social-preview.html`; update and render that source when the portrait changes. A new filename avoids stale image caches. Update image dimensions and preview the framing on desktop and mobile before publishing.
 
 The `.nojekyll` file lets GitHub Pages serve the static website directly. Official instructions: [GitHub Pages quickstart](https://docs.github.com/en/pages/quickstart).
 
@@ -73,6 +73,7 @@ The `.nojekyll` file lets GitHub Pages serve the static website directly. Offici
 
 ```powershell
 python check_site.py
+node build-projects.cjs --check
 ```
 
 Then check desktop and phone-width layouts in your browser. Try every category, a search with no matches, each project dialog (including Escape to close), journey categories, the mobile menu, résumé download and email controls.
@@ -98,7 +99,7 @@ This folder is the complete website. The sibling `repositories/`, `research/` an
 - The accepted paper’s method uses 88 CLIP pair-geometry features and tabular ensembles. NewsCLIPpings and MMFakeBench scores are labeled by their distinct tasks/protocols. Full manuscript, registration/payment documents and private submission details are not bundled into the public website.
 - All 13 existing personal repositories are public. Earlier cleanup changes are recorded in the sibling `research/organization-results.json`; the thesis commit and metadata were verified on GitHub on 27 November 2026. Orbeetal organization repositories were excluded throughout.
 
-The downloaded résumé PDF remains the supplied original; the portfolio contains these newer achievements and publication updates.
+The December 2026 update replaces the original downloadable résumé with a general-purpose professional résumé incorporating these achievements and publication updates.
 
 
 ## Public profiles and achievement evidence
@@ -108,3 +109,18 @@ The portfolio uses the supplied personal LinkedIn profile (`taki-tamim-5193a72a8
 The supplied `NAGC_26.jpeg` is included unchanged as `assets/nagc-2026-runner-up.jpeg`, with a full-size view and direct links to the Facebook and LinkedIn team announcements. The photo shows the runner-up fixed-wing award presentation dated 20 November 2026. Social platforms and scholarly profile pages may require their own sign-in or browser checks; their links do not imply additional scraped publication metrics.
 
 The public portfolio address is https://takitamim.github.io/. Source: https://github.com/takitamim/takitamim.github.io. After initial publication, make changes in this folder, commit, and push to `main`; GitHub Pages republishes that branch automatically.
+
+## December 8, 2026 public launch update
+
+- Rebuilt the two-page public résumé from the latest academic résumé, paper materials and Taki's confirmed contributions. Its general-purpose profile includes current industry experience, ongoing RUET M.Sc., NAGC runner-up achievement, consistent LinkedIn and portfolio URLs. Source: `scripts/build_resume.py`; requires ReportLab. Regenerate with `python scripts/build_resume.py` and render both pages for visual review.
+- Added industry experience immediately after the hero, simplified section and project titles, and embedded all nine project names, descriptions and source links in the HTML. JavaScript enhances those summaries with filtering and dialogs. `node build-projects.cjs --check` detects stale summaries.
+- PATU-Net's full title, author order and DOI were checked against [Crossref](https://api.crossref.org/works/10.1109/ICCIT68739.2025.11491071). Its final paper reports test Dice 0.9351 and validation Dice 0.9496, replacing the previous ambiguous accuracy wording. Taki confirmed responsibility for technical work and paper writing. The source architecture diagram is available as PDF and PNG.
+- MAGE-SBF remains **accepted, not yet published**. Taki confirmed that his primary contribution was paper writing and the first author handled technical investigation. The manuscript architecture and ROC plot are included; the model has 110 inputs, comprising 88 geometry features and 22 auxiliary inputs. The EVE-RAG link is explicitly identified as the earlier prototype, not final MAGE-SBF source code. No unverified DOI or final-code link has been added.
+- Added a dedicated social preview, Open Graph dimensions and alt text, and Twitter large-card metadata. Design source: `scripts/social-preview.html`; render `.banner` in a browser at 1200 × 630 with device scale 1 to update `assets/social-preview.png`.
+- Added `robots.txt` and `sitemap.xml`. The sitemap lists the canonical page, not fragment identifiers; update `lastmod` when substantive content changes.
+
+### Search Console and LinkedIn preview
+
+Search Console requires the owner's Google account. The supplied ownership file is deployed at `https://takitamim.github.io/googlea0dad0ba2ca1fd4a.html`. **Keep this file permanently**, including after verification. In the owner's URL-prefix property `https://takitamim.github.io/`, complete HTML-file verification, submit `https://takitamim.github.io/sitemap.xml`, and use URL Inspection to request indexing of the canonical homepage. Google controls indexing timing; a sitemap or request does not guarantee immediate search visibility. See [Google's ownership verification instructions](https://support.google.com/webmasters/answer/9008080) and [sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+
+After the deployed version is live, inspect `https://takitamim.github.io/` in [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) to refresh its cached preview before sharing.

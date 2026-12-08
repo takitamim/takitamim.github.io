@@ -1,4 +1,34 @@
 /* Readable typography, verified achievements and credential collection. */
+/* Public experience, research evidence and progressive enhancement. */
+[hidden]{display:none!important}
+.experience-section{border-bottom:1px solid var(--line)}
+.experience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.experience-card{padding:28px;border:1px solid var(--line);border-radius:6px;background:var(--panel);display:flex;flex-direction:column;align-items:flex-start}
+.experience-date{font:12px var(--mono);color:var(--muted);line-height:1.8}
+.experience-card h3{font-size:1.65rem;font-weight:500;letter-spacing:-.5px;margin-top:20px}
+.experience-card .experience-role{color:var(--lime);margin:7px 0 17px;font-size:1rem}
+.experience-card p{color:var(--muted);font-size:1rem;line-height:1.8}
+.experience-card .project-stack{margin-top:auto;padding-top:23px}
+.experience-more{margin-top:28px}
+.static-project{padding:26px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.static-project .text-link{margin-top:20px}
+.research-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:22px}
+.research-links a{font-size:.875rem;color:var(--lime);border-bottom:1px solid #536a3d;padding-bottom:3px;overflow-wrap:anywhere}
+.research-list strong{color:var(--text);font-weight:500}
+.paper-figures{margin-top:20px;border:1px solid var(--line);border-radius:6px;padding:15px 20px}
+.paper-figures summary{cursor:pointer;color:var(--lime);font-size:.9375rem;line-height:1.7}
+.paper-figures figure{margin:20px auto;max-width:650px}
+.paper-figures img{display:block;max-width:100%;width:auto;height:auto;margin:auto;background:white}
+.paper-figures figcaption{font-size:.875rem;color:var(--muted);line-height:1.7;margin-top:12px}
+.paper-figures figcaption a{color:var(--lime);text-decoration:underline}
+@media(max-width:800px){.aero-milestone{margin-right:0}}
+.method-diagram{margin:22px 0;padding:20px;background:#20271d;border:1px solid var(--line);border-radius:6px}
+.method-diagram figcaption{font-size:.875rem;color:var(--muted);line-height:1.7;margin-bottom:16px}
+.method-diagram ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;gap:18px;padding:0;counter-reset:stage}
+.method-diagram li{position:relative;border:1px solid #546447;border-radius:4px;padding:14px 12px;color:var(--text);font-size:.875rem;line-height:1.6}
+.method-diagram li+li:before{content:'→';position:absolute;left:-16px;top:50%;transform:translateY(-50%);color:var(--lime)}
+@media(max-width:1100px){.header nav{gap:14px}.experience-grid{grid-template-columns:1fr}.experience-card{padding:25px}.experience-card h3{margin-top:12px}}
+@media(max-width:600px){.method-diagram ol{grid-template-columns:1fr}.method-diagram li+li:before{content:'↓';left:50%;top:-19px;transform:translateX(-50%)}.research-list article>div{min-width:0}.section-heading h2{overflow-wrap:normal}}
 .nagc-proof{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:45px;border-top:1px solid #435337;padding-top:45px;margin-top:45px}.nagc-proof figure{margin:0}.nagc-proof img{width:100%;height:auto;border:1px solid #526544;border-radius:6px}.nagc-proof figcaption{font-size:.75rem;color:#b4bea9;margin-top:12px;line-height:1.8}.nagc-proof-copy h3{font-size:2.5rem;font-weight:500;line-height:1.2;letter-spacing:-1px;margin-bottom:22px}.nagc-proof-copy h3 em{color:var(--lime)}.nagc-proof-copy p{font-size:1rem;color:var(--muted);line-height:1.8}.proof-links{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:24px}.proof-links a{font-size:.875rem;color:var(--lime);border-bottom:1px solid #536a3d;padding-bottom:3px}.research-profiles{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-bottom:28px}.research-profiles>span{font-size:.875rem;color:var(--muted)}.research-profiles a{font-size:.875rem;color:var(--lime);border-bottom:1px solid #536a3d;padding-bottom:3px}
 body{font-size:1rem}
 .skip{top:12px;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;padding:0}.skip:focus{clip-path:none;width:auto;height:auto;padding:14px}
