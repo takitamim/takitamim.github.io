@@ -99,7 +99,7 @@ This folder is the complete website. The sibling `repositories/`, `research/` an
 - The accepted paper’s method uses 88 CLIP pair-geometry features and tabular ensembles. NewsCLIPpings and MMFakeBench scores are labeled by their distinct tasks/protocols. Full manuscript, registration/payment documents and private submission details are not bundled into the public website.
 - All 13 existing personal repositories are public. Earlier cleanup changes are recorded in the sibling `research/organization-results.json`; the thesis commit and metadata were verified on GitHub on 27 November 2026. Orbeetal organization repositories were excluded throughout.
 
-The December 2026 update replaces the original downloadable résumé with a general-purpose professional résumé incorporating these achievements and publication updates.
+All résumé options serve the original supplied academic résumé unchanged, as requested by Taki. The current download is `assets/Taki_Tamim_Academic_Resume.pdf`. The legacy `assets/Taki_Tamim_Resume.pdf` URL serves the same original file for existing links.
 
 
 ## Public profiles and achievement evidence
@@ -112,7 +112,7 @@ The public portfolio address is https://takitamim.github.io/. Source: https://gi
 
 ## December 8, 2026 public launch update
 
-- Rebuilt the two-page public résumé from the latest academic résumé, paper materials and Taki's confirmed contributions. Its general-purpose profile includes current industry experience, ongoing RUET M.Sc., NAGC runner-up achievement, consistent LinkedIn and portfolio URLs. Source: `scripts/build_resume.py`; requires ReportLab. Regenerate with `python scripts/build_resume.py` and render both pages for visual review.
+- All résumé buttons and project-dialog links use `assets/Taki_Tamim_Academic_Resume.pdf`, copied byte-for-byte from the supplied original. The legacy résumé URL serves identical bytes. Replace both files together when supplying a new résumé; no résumé generation or rewriting is performed.
 - Added industry experience immediately after the hero, simplified section and project titles, and embedded all nine project names, descriptions and source links in the HTML. JavaScript enhances those summaries with filtering and dialogs. `node build-projects.cjs --check` detects stale summaries.
 - PATU-Net's full title, author order and DOI were checked against [Crossref](https://api.crossref.org/works/10.1109/ICCIT68739.2025.11491071). Its final paper reports test Dice 0.9351 and validation Dice 0.9496, replacing the previous ambiguous accuracy wording. Taki confirmed responsibility for technical work and paper writing. The source architecture diagram is available as PDF and PNG.
 - MAGE-SBF remains **accepted, not yet published**. Taki confirmed that his primary contribution was paper writing and the first author handled technical investigation. The manuscript architecture and ROC plot are included; the model has 110 inputs, comprising 88 geometry features and 22 auxiliary inputs. The EVE-RAG link is explicitly identified as the earlier prototype, not final MAGE-SBF source code. No unverified DOI or final-code link has been added.

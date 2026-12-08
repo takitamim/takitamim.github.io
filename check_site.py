@@ -29,6 +29,7 @@ for name in ['index.html','styles.css','refinements.css','app.js','projects.js',
 for filename in re.findall(r'assets/[\w.\-]+',(root/'app.js').read_text(encoding='utf8')):
     if not (root/filename).is_file():errors.append('Missing dynamic asset: '+filename)
 assert (root/'assets/Taki_Tamim_Resume.pdf').read_bytes().startswith(b'%PDF-'),'Invalid resume PDF'
+assert (root/'assets/Taki_Tamim_Academic_Resume.pdf').read_bytes()==(root/'assets/Taki_Tamim_Resume.pdf').read_bytes(),'Current and legacy resume downloads differ'
 banner=(root/'assets/social-preview.png').read_bytes()
 assert banner[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',banner[16:24])==(1200,630),'Invalid social preview dimensions'
 sitemap=ElementTree.parse(root/'sitemap.xml')
